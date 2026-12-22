@@ -1,0 +1,12 @@
+# Build and scan artifacts
+dist/
+reports/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
