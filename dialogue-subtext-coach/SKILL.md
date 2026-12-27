@@ -2,6 +2,8 @@
 name: dialogue-subtext-coach
 version: 1.0.0
 author: your-github-handle
+category: craft
+subcategory: prose-and-dialogue
 description: Audit dialogue scenes for unspoken tension, subtext, and distinct character voice while preserving the author's prose style in Ensemble.
 tags: [dialogue, subtext, revision]
 fandom: Original Fiction

@@ -2,7 +2,7 @@
 
 Starter repository template for publishing a single community `SKILL.md` for Ensemble, verified and sealed with `Ensemble-by-MizProject/ensemble-skillchecks-ci`.
 
-Publishing a pack of multiple skills in one repository? Use `Ensemble-by-MizProject/ensemble-skill-community-template-bundled` instead.
+Publishing a pack of multiple skills in one repository? Use `Ensemble-by-MizProject/ensemble-skill-community-template-bundled` instead. Writing a deep fandom mechanics or worldbuilding reference? Use `Ensemble-by-MizProject/ensemble-skill-community-descriptive-template`.
 
 ## Repository Layout
 
@@ -28,6 +28,7 @@ Each skill lives in its own top-level directory containing one `SKILL.md` file:
    - Set `name` to match your folder slug.
    - Set `author` to your GitHub handle (used as the default namespace for local imports; on remote GitHub installs, Ensemble always uses your lowercased repository owner).
    - Start at `version: 1.0.0` using strict SemVer (`MAJOR.MINOR.PATCH`).
+   - Set `category` and `subcategory` from the canonical Ensemble taxonomy (for example, `craft` / `prose-and-dialogue`, `canon` / `fandom-mechanics`, `lore` / `descriptive-world`, `publishing` / `html-and-accessibility`, or `utility` / `beta-and-proofing`).
    - Update `description`, `tags`, and `fandom` so users can understand when an AI agent should load the skill.
 4. Update the copyright holder in `LICENSE` if you keep the MIT license.
 5. Push your changes to `main`. The GitHub Actions workflow runs `Ensemble-by-MizProject/ensemble-skillchecks-ci@v1`, validates every rule, seals an immutable release tag, and publishes a GitHub Release.
@@ -45,7 +46,7 @@ Each skill lives in its own top-level directory containing one `SKILL.md` file:
 
 - **File hygiene:** Strictly `.md`, valid UTF-8, non-empty, `<= 256 KB`, no embedded NUL bytes, no symlinks, and no `..` path traversal.
 - **No invisible or emoji characters:** Blocks Unicode tag chars, variation selector smuggling, bidi Trojan Source controls, zero-width characters, and raw emojis.
-- **Zero external links:** No `http://`, `https://`, `www.`, `ftp://`, `file://`, `javascript:`, `data:`, HTML links/images, or Markdown external links. Only internal Ensemble URIs (`ensemble://project/*`, `ensemble://guide/*`, and `ensemble://skills/community/<author>/<slug>`) are allowed. Reference external works as plain titles or chapter names.
+- **Curated reference links only:** Unverified external links, `http://`, `www.`, `ftp://`, `file://`, `javascript:`, `data:`, and HTML links/images are blocked. Only internal Ensemble URIs (`ensemble://project/*`, `ensemble://guide/*`, and `ensemble://skills/community/<author>/<slug>`) and curated HTTPS canon/fandom reference domains (`*.fandom.com`, `*.wiki.gg`, `*.miraheze.org`, `en.wikipedia.org`, `wiki.hoyolab.com`, `www.sekaipedia.org`, `www.reddit.com`, `forums.spacebattles.com`, `www.youtube.com`, `youtu.be`) are permitted for reference citations.
 - **Zero CLI or code blocks:** No fenced shell or executable code blocks, shebangs, shell prompts, CLI commands, or tool flags.
 - **No prompt-override directives:** Blocks instruction overrides, approval bypasses, and data exfiltration prompts.
 
@@ -66,6 +67,8 @@ Ensemble does not install from mutable branch heads (`main`). On every passing `
    - `ensemble-skills-<version-id>.zip`
 
 Users can inspect and install your skill by pasting `https://github.com/<owner>/<repo>` into Ensemble (no GitHub login required). Before writing anything to disk, Ensemble verifies the sealed release tag, `bundle-manifest.json` verdict, commit SHA, and per-file SHA-256 digests.
+
+For offline workflows, users can also import the downloaded `ensemble-skills-<version-id>.tar.gz`, `.zip`, or a standalone `.md` file that includes the required YAML frontmatter (`name`, `author`, `version`, and `description`) via **Import Local Skill** in Ensemble Desktop.
 
 To keep `base-version` aligned with your skill updates, adjust `base-version` in `.github/workflows/skills-ci.yml` whenever you cut a new release series.
 
